@@ -98,7 +98,7 @@ export const login = async (req, res) => {
         expiresIn: "7d",
       },
     );
-
+const isProd = process.env.NODE_ENV === "production";
    res.cookie("token", token, {
   httpOnly: true,
   secure: isProd,
@@ -202,8 +202,8 @@ export const refreshToken = async (req, res) => {
       process.env.JWT_SECRET,
       { expiresIn: "1h" }
     );
-
-   res.cookie("token", token, {
+const isProd = process.env.NODE_ENV === "production";
+   res.cookie("token", accessToken, {
   httpOnly: true,
   secure: isProd,
   sameSite: isProd ? "none" : "lax",
