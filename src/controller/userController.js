@@ -99,11 +99,12 @@ export const login = async (req, res) => {
       },
     );
 
-    res.cookie("token", token, {
-      httpOnly: true,
-      secure: false,
-      sameSite: "lax",
-    });
+   res.cookie("token", token, {
+  httpOnly: true,
+  secure: isProd,
+  sameSite: isProd ? "none" : "lax",
+  maxAge: 15 * 60 * 1000, // match your access token's expiry
+});
     res.cookie("refresh_token", refresh_token, {
       httpOnly: true,
       secure: false,
@@ -202,12 +203,12 @@ export const refreshToken = async (req, res) => {
       { expiresIn: "1h" }
     );
 
-    res.cookie("token", accessToken, {
-      httpOnly: true,
-      secure:false,
-      sameSite: "lax",
-      maxAge: 60 * 60 * 1000,
-    });
+   res.cookie("token", token, {
+  httpOnly: true,
+  secure: isProd,
+  sameSite: isProd ? "none" : "lax",
+  maxAge: 15 * 60 * 1000, // match your access token's expiry
+});
 
     return res.status(200).json({
       success: true,
@@ -250,8 +251,7 @@ export const forgotPassword = async (req, res) => {
       { expiresIn: "5m" }
     );
 
-    const link =
-      `http://localhost:5173/resetpassword/${reset_token}`;
+   const link = `${process.env.FRONTEND_URL}/resetpassword/${reset_token}`;
 
     await transporter.sendMail({
       from: process.env.EMAIL_USER,
