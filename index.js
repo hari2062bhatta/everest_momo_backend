@@ -8,7 +8,6 @@ import cors from "cors"
 import cookieParser from "cookie-parser";
 import orderRouter from "./src/routes/orderRoutes.js"
 dotenv.config()
-
 const app=express()
 app.use(express.json())
 app.use(cors(
@@ -28,6 +27,13 @@ app.use("/api/order",orderRouter)
 app.get('/',(req,res)=>{
     res.send("This Is home page ")
 })
+app.use((err, req, res, next) => {
+  console.error("ERROR:", err);
+  res.status(err.http_code || 500).json({
+    success: false,
+    message: err.message || JSON.stringify(err),
+  });
+});
 let port=process.env.PORT
 
 app.listen(port ||5000,async()=>{

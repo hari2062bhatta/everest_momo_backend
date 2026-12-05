@@ -1,42 +1,43 @@
 import Product from "../models/productModels.js";
 
 export const productCreate = async (req, res) => {
-  // todo
-  // collect the data
-  // check the data , is empty or not
-  // console.log(req.body);
-  // console.log(req.file.filename);
-  // res.json(req.body);
-  // console.log(req.files.filename)
-   console.log(req.body)
-  let { p_name, p_price, p_rating, p_description,p_category } = req.body;
-
-  if (
-    !p_name.trim() ||
-    !p_price ||
-    !p_rating ||
-    !p_description.trim()||
-    !p_category
-  ) {
-    res.status(400).json({
-      success: false,
-      message: "all field are required",
-    });
-  }
   try {
+    const { p_name, p_price, p_rating, p_description, p_category } = req.body;
+    if (
+      !p_name?.trim() ||
+      !p_price ||
+      !p_rating ||
+      !p_description?.trim() ||
+      !p_category
+    ) {
+      return res
+        .status(400)
+        .json({ success: false, message: "all field are required" });
+    }
+
+    if (!req.file) {
+      return res
+        .status(400)
+        .json({ success: false, message: "product image is required" });
+    }
+
     const response = await Product.create({
       p_name,
       p_price,
       p_rating,
       p_description,
       p_category,
-      p_img:req.file.filename,
+      p_img: req.file.path, // full Cloudinary URL
     });
+
     res
       .status(201)
       .json({ success: true, message: "product created", data: response });
   } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
+    console.log(err);
+    console.error(err);
+   console.error("Message:", err.message ?? JSON.stringify(err, null, 2));
+    res.status(500).json({ success: false, message: "error from there" });
   }
 };
 

@@ -4,14 +4,13 @@ dotenv.config();
 
 const connection = async () => {
   try {
-    let response = await mongoose.connect(process.env.CONNECTION_URL);
-    if (response) {
-      console.log("database connected successfully");
-    } else {
-      console.log("some error while connecting database");
-    }
+    await mongoose.connect(process.env.CONNECTION_URL, {
+      serverSelectionTimeoutMS: 10000,
+    });
+   console.log("Database connected")
   } catch (err) {
-    console.log(err);
+    console.error("DB error:", err.name);
+    console.error("Reason:", err.reason?.servers ?? err.reason ?? err.message);
   }
 };
 
