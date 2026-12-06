@@ -131,18 +131,24 @@ const isProd = process.env.NODE_ENV === "production";
 };
 
 export const logout = async (req, res) => {
-  try{
-    res.clearCookie("token");
-    res.clearCookie("refresh_token")
+  try {
+    const options = {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: false,
+    };
+
+    res.clearCookie("token", options);
+    res.clearCookie("refresh_token", options);
+
     res.json({
+      success: true,
       message: "Logout successful",
     });
-    
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }
 };
-
 export const profile = async (req, res) => {
   const id = req.user._id;
 
