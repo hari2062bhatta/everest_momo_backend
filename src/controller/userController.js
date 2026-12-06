@@ -132,14 +132,14 @@ const isProd = process.env.NODE_ENV === "production";
 
 export const logout = async (req, res) => {
   try {
-    const options = {
-      httpOnly: true,
-      sameSite: "lax",
-      secure: false,
-    };
-
-    res.clearCookie("token", options);
-    res.clearCookie("refresh_token", options);
+   const cookieOptions = {
+  httpOnly: true,
+  secure: true,
+  sameSite: "none",
+  path: "/",
+};
+    res.clearCookie("token", cookieOptions);
+    res.clearCookie("refresh_token", cookieOptions);
 
     res.json({
       success: true,
