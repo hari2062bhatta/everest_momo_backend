@@ -106,9 +106,10 @@ const isProd = process.env.NODE_ENV === "production";
   maxAge: 15 * 60 * 1000, // match your access token's expiry
 });
     res.cookie("refresh_token", refresh_token, {
-      httpOnly: true,
-      secure: false,
-      sameSite: "lax",
+          httpOnly: true,
+        secure: isProd,
+        sameSite: isProd ? "none" : "lax",
+        maxAge: 15 * 60 * 1000, // match your access token's expiry
     });
 
     return res.status(200).json({
@@ -130,7 +131,7 @@ const isProd = process.env.NODE_ENV === "production";
 };
 
 export const logout = async (req, res) => {
-  try {
+  try{
     res.clearCookie("token");
     res.clearCookie("refresh_token")
     res.json({

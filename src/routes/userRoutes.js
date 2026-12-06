@@ -18,7 +18,7 @@ const userRouter = express.Router();
 userRouter.post("/create", userCreate);
 userRouter.get("/view", userView);
 userRouter.post("/login", login);
-userRouter.get("/logout", logout);
+userRouter.post("/logout", logout);
 userRouter.get("/profile",authMiddleware, profile);
 userRouter.delete("/deleteuser/:id",authMiddleware,isAdmin,deleteUser)
 userRouter.put("/updateuser/:id",authMiddleware,isAdmin,updateUser)
